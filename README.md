@@ -59,7 +59,7 @@ Saved comparisons go into a local SQLite database at `data/comparisons.sqlite3`.
 
 ## The demo data
 
-The included demo is one archived comparison, not a new model run. It's the first turn of question 107 from LMSYS MT-Bench, with answers from GPT-4 and Claude v1. I haven't added fake votes or filled in timing and cost measurements that weren't available.
+The demo uses one saved comparison from LMSYS MT-Bench, question 107, first turn, with GPT-4 and Claude v1. It doesn't include votes or timing and cost data that weren't recorded.
 
 The original material is here: [questions](https://github.com/lm-sys/FastChat/blob/main/fastchat/llm_judge/data/mt_bench/question.jsonl), [GPT-4 answers](https://huggingface.co/spaces/lmsys/mt-bench/blob/main/data/mt_bench/model_answer/gpt-4.jsonl), [Claude v1 answers](https://huggingface.co/spaces/lmsys/mt-bench/blob/main/data/mt_bench/model_answer/claude-v1.jsonl), and the [dataset release](https://www.lmsys.org/blog/2023-07-20-dataset/).
 
@@ -93,7 +93,7 @@ There aren't any collected study findings included in the repo. The live API con
 
 ## Pilot plan
 
-I also sketched out a [small pilot](PILOT.md) to test blind preferences and possible answer-order effects. It's a plan, not a completed study, and there aren't any pilot results in this repo.
+I wrote down a [small pilot plan](PILOT.md) for checking whether people tend to choose the faster or cheaper answer, and whether A/B order affects their vote. I haven't run the pilot yet.
 
 ## Run the tests
 
@@ -109,6 +109,8 @@ You can deploy `app.py` using [Streamlit Community Cloud](https://docs.streamlit
 
 There's no login system, so people sharing one deployment can see its saved prompts and votes. Streamlit Cloud also doesn't guarantee permanent storage for a local SQLite database. Export results to JSON if you need to keep them.
 
----
+## When I worked on this
 
-I originally built this in January–February 2026 and made some updates afterward, including changes to the available API models. The GitHub publication date isn't the original build date.
+I built the project in **January–February 2026**. By the end of February, it had blind voting, saved comparisons, a results page, a check for A/B position effects, and a plan for a small pilot.
+
+I cleaned it up for GitHub in **December 2026**, including the README, automated tests, and updated model and pricing references. That's why the commits here are dated December, not January or February.

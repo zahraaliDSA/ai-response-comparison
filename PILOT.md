@@ -1,27 +1,29 @@
-# Pilot plan
+# Pilot notes
 
-The question: do people prefer the faster or cheaper answer when they can't see which model wrote it?
+I wanted to check two things: when people don't know which model wrote an answer, do they usually pick the faster or cheaper one? And does putting an answer in position A or B make any difference?
 
-## What to collect
+## What I'd try
 
-Start with 30 live blind comparisons. There are five preset prompts and three possible model pairs. Run each pair on each prompt twice, with a new generation each time (5 x 3 x 2 = 30). If the free quotas allow it, a third round brings it to 45. No need to finish in one day. If a model isn't available for free, use the two available models and record the change.
+I'd start with **30 live blind comparisons**: five prompts, three model pairs, and two runs of each combination (5 × 3 × 2). If free API quotas allow it, I'd do a third round and bring it to 45. I wouldn't try to squeeze everything into one day.
 
-Ask a few volunteers to vote without seeing which models were selected, if possible. Explain that the answers, ratings and preferences will be saved, but don't collect names or private prompts. If you do the voting yourself, describe it as a self-evaluation, not a user study. Don't vote on both sides of the same comparison more than once.
+Ideally, a few volunteers would vote without knowing which models I'd picked. I'd explain what the app saves and avoid collecting names or private prompts. If I'm the only one voting, I'd call it a self-test rather than a user study.
 
-Use the same prompts and settings throughout. Keep failed requests out of the completed vote count. Write down how many people actually participated and any changes to the plan separately. Export the live results as JSON after each session.
+I'd keep the prompts and settings consistent, record any failed requests separately, and export the results to JSON after each session. If a model stops being available on the free tier, I'd write down what changed.
 
-## What to look at
+## What I'd look for
 
-- How many comparisons were completed? How many chose A, B, tie or neither?
-- For each model pair, how often did each model win? Include the number of comparisons. Don't turn small or unbalanced samples into a leaderboard.
-- In comparisons with both times recorded, how often was the preferred answer also the faster one? Do the same for estimated cost. Leave out ties, neither and missing metrics, and report how many comparisons were eligible for each calculation. Report equal times or costs separately.
-- Is there a noticeable imbalance in A vs B votes? Use the position chart for a first look. This alone doesn't establish bias.
-- For maths, coding and science, check the answers against a known solution where possible. A perceived accuracy rating isn't a correctness test.
+- How many comparisons finished, and how many votes went to A, B, tie, or neither?
+- Which model was preferred in each pair? I'd show the number of comparisons next to each result, not just a percentage.
+- When both timings were recorded, was the preferred answer also the faster one? I'd check estimated cost separately and leave out missing values, ties, and neither votes.
+- Did A get picked noticeably more often than B? The position chart is a useful first check, but a small difference doesn't automatically mean there's a bias.
+- For prompts with a known answer, especially maths and coding, how often was the preferred response actually correct?
 
-Keep archived demo votes separate. Replaying the same answers is not another independent generation. Votes by the same person or on the same prompt are not independent evidence either.
+I'd keep demo votes separate from live ones. Replaying a saved response isn't a fresh model run, and votes from the same person or on the same prompt aren't independent observations.
 
-## After the pilot
+## After that
 
-Write down what actually happened, including the comparisons that failed and the limits of the sample. Save a few non-private live comparisons for the public demo using `capture_demo.py`. Leave live mode off when deploying. If there is enough varied, connected pairwise data later, look into Bradley–Terry or Elo rather than adding a ranking based on a handful of votes.
+I'd write up what happened, including what didn't work and how many people actually voted. I'd also save a few non-private examples for the demo.
 
-No votes or results have been collected for this plan yet.
+If I ever collect enough varied comparisons, I could try a pairwise ranking method like Bradley–Terry. For a small pilot, I'd rather show the raw counts than pretend I have a definitive model ranking.
+
+**This is the plan, not a set of results.**
