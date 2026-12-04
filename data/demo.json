@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Family relationship (MT-Bench 107)",
+    "category": "Everyday questions",
+    "prompt": "A is the father of B. B is the father of C. What is the relationship between A and C?",
+    "source": "LMSYS MT-Bench, question 107, first turn, May 2023. https://huggingface.co/spaces/lmsys/mt-bench/tree/main/data/mt_bench/model_answer",
+    "responses": [
+      {"model": "gpt-4", "text": "A is the grandfather of C."},
+      {"model": "claude-v1", "text": "* A is the father of B\n* B is the father of C\n* Therefore, A is the grandfather of C\n\nSo the relationship between A and C is:\n\nGrandfather - Grandson"}
+    ]
+  }
+]
