@@ -2,11 +2,31 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
-from experiments import DIMENSIONS, demos, evaluate, new_experiment
+from experiments import DIMENSIONS, demos, evaluate, new_experiment, position_counts
 from models import estimate_cost, generate, compare, ProviderError
 from storage import save, history
 
 class CoreTests(unittest.TestCase):
+    def test_position_counts(self):
+        records = [{'blind': True, 'preference': choice} for choice in ('A', 'A', 'B', 'Tie', 'Neither', None)]
+        records.append({'blind': False, 'preference': 'A'})
+        self.assertEqual(position_counts(records), {'A': 2, 'B': 1, 'Tie': 1, 'Neither': 1})
+        self.assertEqual(position_counts([]), {'A': 0, 'B': 0, 'Tie': 0, 'Neither': 0})
+
+    @patch('experiments.random.SystemRandom.shuffle')
+    def test_blind_order(self, shuffle):
+        shuffle.side_effect = lambda answers: answers.reverse()
+        answers = [{'model': 'first'}, {'model': 'second'}]
+        record = new_experiment('prompt', 'Custom', answers, True, 'live')
+        self.assertEqual(record['responses'], answers[::-1])
+        scores = {side: {d: None for d in DIMENSIONS} for side in 'AB'}
+        rated = evaluate(record, 'A', scores)
+        self.assertEqual(rated['responses'][0]['model'], 'second')
+        self.assertEqual(answers[0]['model'], 'first')
+        shuffle.assert_called_once()
+        new_experiment('prompt', 'Custom', answers, False, 'live')
+        shuffle.assert_called_once()
+
     def test_cost(self):
         self.assertAlmostEqual(estimate_cost('openai/gpt-oss-20b', 1000, 2000), .00089)
         self.assertIsNone(estimate_cost('openai/gpt-oss-20b', None, 2000))

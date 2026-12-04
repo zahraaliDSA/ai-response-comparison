@@ -39,3 +39,13 @@ def evaluate(record, preference, ratings):
     if any(v is not None and v not in range(1, 6) for scores in ratings.values() for v in scores.values()):
         raise ValueError('Ratings must be 1–5 or unassessed.')
     return {**record, 'preference': preference, 'ratings': ratings}
+
+
+def position_counts(records):
+    # Only randomized comparisons can tell us anything about answer position.
+    counts = dict.fromkeys(('A', 'B', 'Tie', 'Neither'), 0)
+    for record in records:
+        choice = record.get('preference')
+        if record.get('blind') and choice in counts:
+            counts[choice] += 1
+    return counts
