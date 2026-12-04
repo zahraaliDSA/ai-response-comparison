@@ -83,13 +83,7 @@ That saves the prompt, responses, and available measurements, but not the vote. 
 
 I kept everything in Python because a separate frontend and backend felt unnecessary for a project this size. The interface is deliberately simple so the answers are easy to compare.
 
-## A few things to keep in mind
-
-This is a prototype, not a completed user study. A popular answer isn't necessarily a correct one, and hiding the model names doesn't remove every possible bias. People might recognize a writing style, and whoever chooses the models knows which two are being compared.
-
-I also wouldn't use a handful of votes to say one model is better than another. The prompts and opponents can differ, and replaying a demo doesn't count as another fresh response. A next step I'd like to try is a fixed set of prompts with known answers, especially for maths and coding.
-
-There aren't any collected study findings included in the repo. The live API connections and a public deployment still need to be tested end to end.
+A next step I'd like to try is a fixed set of prompts with known answers, especially for maths and coding.
 
 ## Pilot plan
 
