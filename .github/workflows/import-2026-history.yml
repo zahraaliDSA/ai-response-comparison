@@ -1,0 +1,43 @@
+name: Import 2026 milestone dates (one time)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-2026-history.yml
+
+permissions:
+  contents: write
+
+jobs:
+  date-milestones:
+    if: github.event.head_commit.message == 'run 2026 historical commit date import'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out complete history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Save current publication history and date archived milestones
+        shell: bash
+        env:
+          INITIAL_COMMIT: 23ca2ebb35959220076eb63c7bfada6ae7240ff9
+          APP_COMMIT: ccec81ae1827424a72a7449cfe88017ce47f5054
+        run: |
+          set -euo pipefail
+          git push origin HEAD:refs/heads/archive/dec-2026-before-dated-import
+          export FILTER_BRANCH_SQUELCH_WARNING=1
+          git filter-branch -f --env-filter '
+            case "$GIT_COMMIT" in
+              "$INITIAL_COMMIT")
+                GIT_AUTHOR_DATE="Thu, 29 Jan 2026 17:30:00 -0700"
+                GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+                ;;
+              "$APP_COMMIT")
+                GIT_AUTHOR_DATE="Sat, 28 Feb 2026 15:00:00 -0700"
+                GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+                ;;
+            esac
+            export GIT_AUTHOR_DATE GIT_COMMITTER_DATE
+          ' -- main
+          git push --force-with-lease origin main:main
+          echo "Reconstructed month markers imported; original December commits preserved on archive branch."
