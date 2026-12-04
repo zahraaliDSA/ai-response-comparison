@@ -5,7 +5,7 @@ from pathlib import Path
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from experiments import PRESETS, CATEGORIES, DIMENSIONS, demos, new_experiment, evaluate
+from experiments import PRESETS, CATEGORIES, DIMENSIONS, demos, new_experiment, evaluate, position_counts
 from models import MODELS, compare, MAX_OUTPUT, TEMPERATURE, PRICING_DATE
 from storage import save, history
 
@@ -211,6 +211,19 @@ def findings():
                          **r['ratings'][side]})
     df = pd.DataFrame(rows)
     st.metric('Saved comparisons', len(records))
+    st.subheader('Does answer order matter?')
+    counts = position_counts(records)
+    total = sum(counts.values())
+    decisive = counts['A'] + counts['B']
+    if not total:
+        st.caption('No blind votes in this selection.')
+    else:
+        a, b = st.columns(2)
+        a.metric('Answer A wins', f"{counts['A']}/{total}")
+        b.metric('A share of A/B votes', f"{counts['A'] / decisive:.1%}" if decisive else 'N/A')
+        positions = pd.DataFrame({'Vote': list(counts), 'Count': list(counts.values())})
+        st.plotly_chart(px.bar(positions, x='Vote', y='Count', color_discrete_sequence=['#a9b9c9']), use_container_width=True)
+        st.caption(f"{decisive} of {total} blind votes picked A or B. Ties and neither are left out of the A/B share. Around 50% is the reference if order has no effect. A small or uneven sample can vary by chance; this isn't proof of position bias.")
     summary = df.groupby('Model', as_index=False).agg(Appearances=('Preferred','size'), Preferences=('Preferred','sum'), Ties=('Tie','sum'), Neither=('Neither','sum'))
     summary['Preference share (%)'] = 100 * summary['Preferences'] / summary['Appearances']
     st.subheader('Preference by model')

@@ -91,6 +91,10 @@ I also wouldn't use a handful of votes to say one model is better than another. 
 
 There aren't any collected study findings included in the repo. The live API connections and a public deployment still need to be tested end to end.
 
+## Pilot plan
+
+I also sketched out a [small pilot](PILOT.md) to test blind preferences and possible answer-order effects. It's a plan, not a completed study, and there aren't any pilot results in this repo.
+
 ## Run the tests
 
 ```bash
