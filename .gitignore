@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-*
+.DS_Store
+
+# Local IDE/editor settings
+.vscode/
+.idea/
+.pytest_cache/
